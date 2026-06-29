@@ -1,0 +1,22 @@
+{
+  "nodes": [
+    {"id":"Product Manager","group":"Business"},
+    {"id":"AI Engineer","group":"Engineering"},
+    {"id":"Data Engineer","group":"Engineering"},
+    {"id":"ML Engineer","group":"Engineering"},
+    {"id":"Prompt Engineer","group":"Engineering"},
+    {"id":"UX Designer","group":"Design"},
+    {"id":"QA Engineer","group":"Testing"},
+    {"id":"DevOps Engineer","group":"Operations"}
+  ],
+  "links": [
+    {"source":"Product Manager","target":"AI Engineer"},
+    {"source":"Product Manager","target":"UX Designer"},
+    {"source":"AI Engineer","target":"ML Engineer"},
+    {"source":"AI Engineer","target":"Data Engineer"},
+    {"source":"ML Engineer","target":"Prompt Engineer"},
+    {"source":"ML Engineer","target":"QA Engineer"},
+    {"source":"QA Engineer","target":"DevOps Engineer"},
+    {"source":"DevOps Engineer","target":"AI Engineer"}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "nodes": [
+    {"id": "Idea"},
+    {"id": "Research"},
+    {"id": "Data Collection"},
+    {"id": "Data Cleaning"},
+    {"id": "Feature Engineering"},
+    {"id": "Model Training"},
+    {"id": "Evaluation"},
+    {"id": "Deployment"},
+    {"id": "Monitoring"},
+    {"id": "Continuous Learning"}
+  ],
+  "links": [
+    {"source": "Idea", "target": "Research"},
+    {"source": "Research", "target": "Data Collection"},
+    {"source": "Data Collection", "target": "Data Cleaning"},
+    {"source": "Data Cleaning", "target": "Feature Engineering"},
+    {"source": "Feature Engineering", "target": "Model Training"},
+    {"source": "Model Training", "target": "Evaluation"},
+    {"source": "Evaluation", "target": "Deployment"},
+    {"source": "Deployment", "target": "Monitoring"},
+    {"source": "Monitoring", "target": "Continuous Learning"},
+    {"source": "Continuous Learning", "target": "Model Training"}
+  ]
+}

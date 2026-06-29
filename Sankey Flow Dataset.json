@@ -1,0 +1,11 @@
+[
+  {"source":"Business Problem","target":"Research","value":100},
+  {"source":"Research","target":"Data Collection","value":95},
+  {"source":"Data Collection","target":"Data Cleaning","value":90},
+  {"source":"Data Cleaning","target":"Feature Engineering","value":85},
+  {"source":"Feature Engineering","target":"Model Training","value":80},
+  {"source":"Model Training","target":"Evaluation","value":75},
+  {"source":"Evaluation","target":"Deployment","value":70},
+  {"source":"Deployment","target":"Monitoring","value":65},
+  {"source":"Monitoring","target":"Continuous Learning","value":60}
+]

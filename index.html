@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Venkatesh Ammireddy is a UX Creative Director and AI-first Product UX Architect with 13+ years of experience designing enterprise platforms, AI systems, agentic UX workflows, and intelligent digital products." />
+    <meta name="keywords"
+        content="Venkatesh Ammireddy, UX Designer, UX Creative Director, AI UX Designer, Product UX Architect, Agentic AI UX, Enterprise UX, UI UX Portfolio, Frontend Designer, AI Product Design, UX India, UX Consultant, Human-AI Interaction, Agentic UI, UX Architecture, Enterprise Platform Design, Design Systems Leader, Cognitive UX, Conversational AI UX, SaaS UX Design, UX Strategy Consultant, Product Design Director, Figma Design System, Venkatesh Creations Portfolio, Senior UX Designer India, AI UI Design, UX Architect Venkatesh, Ammireddy UX Lead Architect, Venkatesh Ammireddy UX Creative Director, Creative UX Ammireddy, Ammireddy Venkatesh UX, Venkatesh Ammireddy Designer, Venkatesh Ammireddy UX Contractor, Independent UX Director, Independent Design Director, UX Venkatesh, UX Ammireddy, UX Director, AI-UX Ammireddy, UX Consultant Hyderabad, AI UX Architect India, Venkatesh Creations UX" />
+    <meta name="author" content="Venkatesh Ammireddy" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+    <meta name="revisit-after" content="7 days" />
+    <meta name="linkedin:owner" content="venkateshammireddy" />
+    <link rel="me" href="https://www.linkedin.com/in/venkateshammireddy/" />
+    <link rel="canonical" href="https://venkateshcreations.github.io/portfolio/" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <title>IntelliAssist AI - Product Lifecycle Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Dark Theme Variables (Default) */
+            --bg-color: #0b0f19;
+            --sidebar-bg: rgba(15, 23, 42, 0.85);
+            --card-bg: rgba(30, 41, 59, 0.65);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-primary: #3b82f6;
+            --accent-secondary: #8b5cf6;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --neon-blue: rgba(59, 130, 246, 0.5);
+        }
+
+        body.light-theme {
+            /* Light Theme Variables */
+            --bg-color: #f8fafc;
+            --sidebar-bg: rgba(255, 255, 255, 0.85);
+            --card-bg: rgba(255, 255, 255, 0.75);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.1), transparent 30%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.1), transparent 30%);
+            background-attachment: fixed;
+        }
+
+        body.light-theme {
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.05), transparent 30%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.05), transparent 30%);
+        }
+
+        /* Topbar */
+        .topbar {
+            width: 100%;
+            height: 72px;
+            background: var(--sidebar-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            z-index: 10;
+        }
+
+        .topbar-brand { display: flex; align-items: center; gap: 16px; }
+        .topbar h1 {
+            font-size: 1.4rem; font-weight: 700; margin: 0;
+            background: linear-gradient(135deg, #60a5fa, #c084fc);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .topbar p {
+            font-size: 0.8rem; color: var(--text-secondary); margin: 0;
+            font-weight: 500; text-transform: uppercase; letter-spacing: 1px;
+            border-left: 1px solid var(--border-color); padding-left: 16px;
+        }
+
+        .nav-items { display: flex; flex-direction: row; gap: 12px; }
+        .nav-item {
+            padding: 10px 16px; border-radius: 8px; cursor: pointer;
+            color: var(--text-secondary); transition: all 0.3s ease;
+            font-weight: 500; font-size: 0.95rem; display: flex; align-items: center; gap: 8px;
+            border: 1px solid transparent;
+        }
+        .nav-item::before {
+            content: ''; display: block; width: 6px; height: 6px; border-radius: 50%;
+            background-color: transparent; transition: all 0.3s ease;
+        }
+        .nav-item:hover { background: rgba(100, 116, 139, 0.1); color: var(--text-primary); }
+        .nav-item.active { background: rgba(59, 130, 246, 0.1); color: var(--accent-primary); border-color: rgba(59, 130, 246, 0.2); }
+        body:not(.light-theme) .nav-item.active { color: #fff; box-shadow: inset 0 0 20px rgba(59, 130, 246, 0.05); }
+        .nav-item.active::before { background-color: var(--accent-primary); box-shadow: 0 0 10px var(--neon-blue); }
+        .topbar-tools { display: flex; gap: 12px; }
+
+        /* Main Content */
+        .main-content {
+            flex: 1; padding: 32px; overflow-y: auto; position: relative; scroll-behavior: smooth;
+        }
+
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+        .header h2 { font-size: 1.8rem; font-weight: 600; letter-spacing: -0.5px; }
+
+        .controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color);
+            color: var(--text-secondary); padding: 6px 14px; border-radius: 20px; cursor: pointer;
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(4px); display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-primary); border-color: rgba(255, 255, 255, 0.2); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .btn.active { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); }
+        
+        body.light-theme .btn { background: rgba(0, 0, 0, 0.03); color: var(--text-secondary); }
+        body.light-theme .btn:hover { background: rgba(0, 0, 0, 0.08); color: var(--text-primary); border-color: rgba(0, 0, 0, 0.15); }
+        body:not(.light-theme) .btn.active { color: #fff; }
+
+        /* 3D Dashboard Cards */
+        .dashboard-view {
+            display: none; grid-template-columns: repeat(2, 1fr); gap: 24px;
+        }
+        .dashboard-view.active { display: grid; }
+        .dashboard-view.full-width { grid-template-columns: 1fr; }
+
+        .card {
+            perspective: 1500px;
+            min-height: 420px;
+            opacity: 0; /* For staggered intro */
+        }
+        
+        .card.large {
+            grid-column: span 2; min-height: 520px;
+        }
+        
+        .dashboard-view.active .card {
+            animation: cardSlideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            animation-delay: calc(var(--anim-order) * 0.1s);
+        }
+
+        @keyframes cardSlideUp {
+            from { opacity: 0; transform: translateY(30px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .card-inner {
+            position: relative; width: 100%; height: 100%;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+
+        .card-front, .card-back {
+            position: absolute; width: 100%; height: 100%;
+            -webkit-backface-visibility: hidden; backface-visibility: hidden;
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 24px;
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            display: flex; flex-direction: column;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-front:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-back {
+            transform: rotateY(180deg); overflow-y: auto;
+            background: rgba(15, 23, 42, 0.95);
+        }
+        
+        body.light-theme .card-back { background: rgba(255, 255, 255, 0.95); }
+
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+        .card-title { font-size: 1.15rem; font-weight: 600; color: var(--text-primary); }
+        .card-subtitle { font-size: 0.85rem; color: var(--text-secondary); margin-top: 6px; }
+        .chart-container { flex: 1; width: 100%; height: 100%; position: relative; }
+        
+        /* Table Styles for Card Back */
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        .data-table th, .data-table td { padding: 12px 8px; border-bottom: 1px solid var(--border-color); text-align: left; }
+        .data-table th { color: var(--accent-primary); font-weight: 600; background: rgba(0,0,0,0.02); }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(10px);
+            z-index: 999; display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+        .modal-content {
+            background: var(--card-bg); border: 1px solid var(--accent-primary);
+            padding: 32px; border-radius: 16px; width: 450px;
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            color: var(--text-primary);
+        }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 16px; margin-bottom: 16px; }
+        .modal-title { font-size: 1.3rem; font-weight: 600; color: var(--accent-primary); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); }
+        ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.3); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(100,116,139,0.5); }
+    </style>
+</head>
+<body>
+
+    <!-- Topbar -->
+    <div class="topbar">
+        <div class="topbar-brand">
+            <h1>IntelliAssist AI</h1>
+            <p>Enterprise Pro Platform</p>
+        </div>
+        
+        <div class="nav-center">
+            <div class="nav-items">
+                <div class="nav-item active" data-target="view-overview">Overview & Performance</div>
+                <div class="nav-item" data-target="view-architecture">Lifecycle Architecture</div>
+                <div class="nav-item" data-target="view-capabilities">Capabilities & Usage</div>
+                <div class="nav-item" data-target="view-flow">Dependencies & Flow</div>
+                <div class="nav-item" data-target="view-team">Team & Budget</div>
+            </div>
+        </div>
+
+        <div class="topbar-tools">
+            <button id="btn-theme-toggle" class="btn" style="padding:8px 16px">☀️ Light Mode</button>
+            <button id="btn-live-data" class="btn" style="padding:8px 16px; color:#10b981; border-color: rgba(16,185,129,0.3)">▶️ Simulate Live</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <h2 id="current-view-title">Overview & Performance</h2>
+        </div>
+
+        <!-- View 1: Overview -->
+        <div id="view-overview" class="dashboard-view active">
+            <div class="card large" style="--anim-order: 1">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div><div class="card-title">Model Performance Evolution</div><div class="card-subtitle">Accuracy, Latency and Adoption metrics across consecutive version releases</div></div>
+                            <div class="controls"><button class="btn btn-flip" data-chart="performance"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Data</button><button class="btn btn-export" data-chart="performance"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Export</button></div>
+                        </div>
+                        <div id="chart-performance" class="chart-container"></div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-header"><div><div class="card-title">Raw Data</div></div><button class="btn btn-flip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg> Back</button></div>
+                        <div id="data-performance" class="table-container"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card large" style="--anim-order: 2">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div><div class="card-title">Project Lifecycle Timeline</div><div class="card-subtitle">Gantt visualization tracking phases from Idea to Continuous Learning</div></div>
+                            <div class="controls"><button class="btn btn-flip" data-chart="timeline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Data</button><button class="btn btn-export" data-chart="timeline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Export</button></div>
+                        </div>
+                        <div id="chart-timeline" class="chart-container"></div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-header"><div><div class="card-title">Raw Data</div></div><button class="btn btn-flip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg> Back</button></div>
+                        <div id="data-timeline" class="table-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View 2: Architecture -->
+        <div id="view-architecture" class="dashboard-view full-width">
+            <div class="card large" style="--anim-order: 1; min-height: 750px;">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div><div class="card-title">AI Product Lifecycle Hierarchy</div><div class="card-subtitle">Explore the deep architectural stages of IntelliAssist AI Development</div></div>
+                            <div class="controls">
+                                <button class="btn active" id="btn-tree">Tree</button>
+                                <button class="btn" id="btn-sunburst">Sunburst</button>
+                                <button class="btn btn-flip" data-chart="hierarchy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Data</button>
+                                <button class="btn btn-export" data-chart="hierarchy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Export</button>
+                            </div>
+                        </div>
+                        <div id="chart-hierarchy" class="chart-container"></div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-header"><div><div class="card-title">Raw JSON Data</div></div><button class="btn btn-flip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg> Back</button></div>
+                        <div id="data-hierarchy" class="table-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View 3: Capabilities & Usage -->
+        <div id="view-capabilities" class="dashboard-view">
+            <div class="card large" style="--anim-order: 1; min-height: 500px">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div><div class="card-title">Weekly Traffic Heatmap</div><div class="card-subtitle">Server load and API requests mapped by Day and Hour</div></div>
+                            <div class="controls"><button class="btn btn-flip" data-chart="heatmap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Data</button><button class="btn btn-export" data-chart="heatmap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Export</button></div>
+                        </div>
+                        <div id="chart-heatmap" class="chart-container"></div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-header"><div><div class="card-title">Raw Data</div></div><button class="btn btn-flip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg> Back</button></div>
+                        <div id="data-heatmap" class="table-container"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card" style="--anim-order: 2">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div><div class="card-title">AI Competency Radar</div><div class="card-subtitle">Evolution of core model capabilities</div></div>
+                            <div class="controls"><button class="btn btn-flip" data-chart="radar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Data</button><button class="btn btn-export" data-chart="radar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Export</button></div>
+                        </div>
+                        <div id="chart-radar" class="chart-container"></div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-header"><div><div class="card-title">Raw Data</div></div><button class="btn btn-flip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg> Back</button></div>
+                        <div id="data-radar" class="table-container"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card" style="--anim-order: 3">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div><div class="card-title">System Health & Readiness</div><div class="card-subtitle">Real-time overall deployment readiness score</div></div>
+                            <div class="controls"><button class="btn btn-flip" data-chart="gauge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Data</button><button class="btn btn-export" data-chart="gauge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Export</button></div>
+                        </div>
+                        <div id="chart-gauge" class="chart-container"></div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-header"><div><div class="card-title">Raw Data</div></div><button class="btn btn-flip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg> Back</button></div>
+                        <div id="data-gauge" class="table-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View 4: Flow & Dependencies -->
+        <div id="view-flow" class="dashboard-view">
+            <div class="card" style="--anim-order: 1">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div><div class="card-title">Phase Dependency Graph</div><div class="card-subtitle">Sequential and circular relationships of development phases</div></div>
+                            <div class="controls"><button class="btn btn-flip" data-chart="dependency"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Data</button><button class="btn btn-export" data-chart="dependency"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Export</button></div>
+                        </div>
+                        <div id="chart-dependency" class="chart-container"></div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-header"><div><div class="card-title">Raw Data</div></div><button class="btn btn-flip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg> Back</button></div>
+                        <div id="data-dependency" class="table-container"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card" style="--anim-order: 2">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div><div class="card-title">Process Value Flow (Sankey)</div><div class="card-subtitle">Value throughput across consecutive stages</div></div>
+                            <div class="controls"><button class="btn btn-flip" data-chart="sankey"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Data</button><button class="btn btn-export" data-chart="sankey"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Export</button></div>
+                        </div>
+                        <div id="chart-sankey" class="chart-container"></div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-header"><div><div class="card-title">Raw Data</div></div><button class="btn btn-flip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg> Back</button></div>
+                        <div id="data-sankey" class="table-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View 5: Team & Resources -->
+        <div id="view-team" class="dashboard-view">
+            <div class="card" style="--anim-order: 1">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div><div class="card-title">Budget vs Impact Allocation</div><div class="card-subtitle">X: Team Size | Y: Budget ($) | Bubble Size: Impact Score</div></div>
+                            <div class="controls"><button class="btn btn-flip" data-chart="budget"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Data</button><button class="btn btn-export" data-chart="budget"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Export</button></div>
+                        </div>
+                        <div id="chart-budget" class="chart-container"></div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-header"><div><div class="card-title">Raw Data</div></div><button class="btn btn-flip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg> Back</button></div>
+                        <div id="data-budget" class="table-container"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card" style="--anim-order: 2">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-header">
+                            <div><div class="card-title">Team Collaboration Network</div><div class="card-subtitle">Interactions and cross-functional linkages between roles</div></div>
+                            <div class="controls"><button class="btn btn-flip" data-chart="team"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Data</button><button class="btn btn-export" data-chart="team"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Export</button></div>
+                        </div>
+                        <div id="chart-team" class="chart-container"></div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-header"><div><div class="card-title">Raw Data</div></div><button class="btn btn-flip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg> Back</button></div>
+                        <div id="data-team" class="table-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Node Deep Dive Modal -->
+    <div id="node-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modal-title">Node Details</div>
+                <button class="btn" id="btn-close-modal" style="padding: 4px 8px;">✕</button>
+            </div>
+            <div id="modal-desc"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA INLINING ---
+        const budgetData = [
+          {"category":"Data Collection","budget":85000,"teamSize":8,"impactScore":78},
+          {"category":"Data Engineering","budget":120000,"teamSize":12,"impactScore":84},
+          {"category":"Model Training","budget":220000,"teamSize":15,"impactScore":95},
+          {"category":"Evaluation","budget":45000,"teamSize":5,"impactScore":70},
+          {"category":"Deployment","budget":65000,"teamSize":6,"impactScore":88},
+          {"category":"Monitoring","budget":50000,"teamSize":4,"impactScore":82}
+        ];
+
+        const hierarchyData = {
+          "name": "IntelliAssist AI",
+          "children": [
+            {"name": "Idea & Strategy", "children": [{"name": "Problem Identification"}, {"name": "Market Research"}, {"name": "Competitor Analysis"}, {"name": "Business Goals"}, {"name": "Success Metrics"}]},
+            {"name": "Research & Planning", "children": [{"name": "AI Feasibility Study"}, {"name": "Data Availability Assessment"}, {"name": "Architecture Design"}, {"name": "Risk Assessment"}, {"name": "Budget Planning"}]},
+            {"name": "Data Engineering", "children": [{"name": "Data Collection", "children": [{"name": "Customer Support Logs"}, {"name": "Knowledge Base"}, {"name": "CRM Records"}, {"name": "Product Documentation"}]}, {"name": "Data Processing", "children": [{"name": "Data Cleaning"}, {"name": "Normalization"}, {"name": "Deduplication"}, {"name": "Data Labeling"}]}]},
+            {"name": "Model Development", "children": [{"name": "Feature Engineering", "children": [{"name": "Text Embeddings"}, {"name": "Entity Extraction"}, {"name": "Intent Detection"}]}, {"name": "Model Training", "children": [{"name": "LLM Fine Tuning"}, {"name": "RAG Pipeline"}, {"name": "Prompt Engineering"}, {"name": "Evaluation Framework"}]}]},
+            {"name": "Testing & Evaluation", "children": [{"name": "Accuracy Testing"}, {"name": "Bias Detection"}, {"name": "Security Validation"}, {"name": "Performance Benchmarking"}, {"name": "User Acceptance Testing"}]},
+            {"name": "Deployment", "children": [{"name": "Cloud Infrastructure"}, {"name": "API Gateway"}, {"name": "CI/CD Pipeline"}, {"name": "Monitoring Setup"}]},
+            {"name": "Operations", "children": [{"name": "Model Monitoring"}, {"name": "Drift Detection"}, {"name": "Cost Optimization"}, {"name": "Feedback Collection"}, {"name": "Continuous Learning"}]}
+          ]
+        };
+
+        function assignSunburstValues(node) {
+            if (node.children && node.children.length > 0) {
+                node.children.forEach(assignSunburstValues);
+            } else { node.value = 1; }
+        }
+        assignSunburstValues(hierarchyData);
+
+        const dependencyData = {
+          "nodes": [{"id": "Idea"}, {"id": "Research"}, {"id": "Data Collection"}, {"id": "Data Cleaning"}, {"id": "Feature Engineering"}, {"id": "Model Training"}, {"id": "Evaluation"}, {"id": "Deployment"}, {"id": "Monitoring"}, {"id": "Continuous Learning"}],
+          "links": [{"source": "Idea", "target": "Research"}, {"source": "Research", "target": "Data Collection"}, {"source": "Data Collection", "target": "Data Cleaning"}, {"source": "Data Cleaning", "target": "Feature Engineering"}, {"source": "Feature Engineering", "target": "Model Training"}, {"source": "Model Training", "target": "Evaluation"}, {"source": "Evaluation", "target": "Deployment"}, {"source": "Deployment", "target": "Monitoring"}, {"source": "Monitoring", "target": "Continuous Learning"}, {"source": "Continuous Learning", "target": "Model Training"}]
+        };
+
+        const timelineData = [
+          {"phase": "Idea", "start": "2026-01-01", "end": "2026-01-15", "durationDays": 15},
+          {"phase": "Research", "start": "2026-01-16", "end": "2026-02-10", "durationDays": 25},
+          {"phase": "Data Collection", "start": "2026-02-11", "end": "2026-03-15", "durationDays": 33},
+          {"phase": "Data Preparation", "start": "2026-03-16", "end": "2026-04-05", "durationDays": 20},
+          {"phase": "Model Training", "start": "2026-04-06", "end": "2026-05-10", "durationDays": 34},
+          {"phase": "Evaluation", "start": "2026-05-11", "end": "2026-05-31", "durationDays": 20},
+          {"phase": "Deployment", "start": "2026-06-01", "end": "2026-06-15", "durationDays": 15},
+          {"phase": "Monitoring", "start": "2026-06-16", "end": "2026-12-31", "durationDays": 198}
+        ];
+
+        const performanceData = [
+          {"version":"v1.0","accuracy":72,"latencyMs":650,"userAdoption":1200},
+          {"version":"v1.1","accuracy":79,"latencyMs":520,"userAdoption":3500},
+          {"version":"v2.0","accuracy":85,"latencyMs":390,"userAdoption":9800},
+          {"version":"v2.5","accuracy":89,"latencyMs":310,"userAdoption":24000},
+          {"version":"v3.0","accuracy":93,"latencyMs":250,"userAdoption":72000}
+        ];
+
+        const sankeyData = [
+          {"source":"Business Problem","target":"Research","value":100},
+          {"source":"Research","target":"Data Collection","value":95},
+          {"source":"Data Collection","target":"Data Cleaning","value":90},
+          {"source":"Data Cleaning","target":"Feature Engineering","value":85},
+          {"source":"Feature Engineering","target":"Model Training","value":80},
+          {"source":"Model Training","target":"Evaluation","value":75},
+          {"source":"Evaluation","target":"Deployment","value":70},
+          {"source":"Deployment","target":"Monitoring","value":65},
+          {"source":"Monitoring","target":"Continuous Learning","value":60}
+        ];
+
+        const teamData = {
+          "nodes": [
+            {"id":"Product Manager","group":"Business"}, {"id":"AI Engineer","group":"Engineering"},
+            {"id":"Data Engineer","group":"Engineering"}, {"id":"ML Engineer","group":"Engineering"},
+            {"id":"Prompt Engineer","group":"Engineering"}, {"id":"UX Designer","group":"Design"},
+            {"id":"QA Engineer","group":"Testing"}, {"id":"DevOps Engineer","group":"Operations"}
+          ],
+          "links": [
+            {"source":"Product Manager","target":"AI Engineer"}, {"source":"Product Manager","target":"UX Designer"},
+            {"source":"AI Engineer","target":"ML Engineer"}, {"source":"AI Engineer","target":"Data Engineer"},
+            {"source":"ML Engineer","target":"Prompt Engineer"}, {"source":"ML Engineer","target":"QA Engineer"},
+            {"source":"QA Engineer","target":"DevOps Engineer"}, {"source":"DevOps Engineer","target":"AI Engineer"}
+          ]
+        };
+
+        const radarData = [
+            { name: 'v1.0', value: [60, 45, 50, 40, 30] },
+            { name: 'v2.0', value: [80, 75, 70, 65, 55] },
+            { name: 'v3.0', value: [95, 90, 85, 95, 80] }
+        ];
+        const radarIndicators = [
+            { name: 'Reasoning', max: 100 }, { name: 'Code Gen', max: 100 },
+            { name: 'NLP', max: 100 }, { name: 'Context', max: 100 }, { name: 'Multilingual', max: 100 }
+        ];
+
+        let gaugeScore = 94;
+
+        const heatmapHours = ['12a', '1a', '2a', '3a', '4a', '5a', '6a', '7a', '8a', '9a','10a','11a', '12p', '1p', '2p', '3p', '4p', '5p', '6p', '7p', '8p', '9p', '10p', '11p'];
+        const heatmapDays = ['Saturday', 'Friday', 'Thursday', 'Wednesday', 'Tuesday', 'Monday', 'Sunday'];
+        let heatmapData = [];
+        for (let i = 0; i < 7; i++) {
+            for (let j = 0; j < 24; j++) {
+                let base = (i >= 1 && i <= 5 && j >= 9 && j <= 17) ? 50 : 5;
+                heatmapData.push([j, i, base + Math.floor(Math.random() * 20)]);
+            }
+        }
+
+        // --- STATE MANAGEMENT ---
+        const initializedCharts = {};
+        const chartInstances = {};
+        let isLightMode = false;
+        
+        const getTextColor = () => isLightMode ? '#475569' : '#94a3b8';
+        const getAxisLineColor = () => isLightMode ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)';
+        const getSplitLineColor = () => isLightMode ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)';
+        const getTooltipBg = () => isLightMode ? 'rgba(255,255,255,0.95)' : 'rgba(15, 23, 42, 0.95)';
+        const getTooltipText = () => isLightMode ? '#0f172a' : '#f8fafc';
+
+        // --- CHART BUILDERS & MODAL BINDING ---
+        function bindModalClick(chart) {
+            chart.on('click', function(params) {
+                if (params.name && params.componentType === 'series') {
+                    document.getElementById('modal-title').innerText = `Node: ${params.name}`;
+                    document.getElementById('modal-desc').innerHTML = `
+                        <div style="margin-top: 16px;">
+                            <p><strong>Status:</strong> <span style="color:#10b981">On Track</span></p>
+                            <p><strong>Series Type:</strong> ${params.seriesType.toUpperCase()}</p>
+                            <p><strong>Value context:</strong> ${params.value ? (Array.isArray(params.value) ? 'Multidimensional array' : params.value) : 'Structural Node'}</p>
+                            <p style="margin-top:12px; color:var(--text-secondary); font-size:0.95rem; line-height: 1.5;">
+                                This node represents a critical component in the IntelliAssist architecture. 
+                                In a real production environment, this deep-dive modal would query the backend API 
+                                to fetch live assignee lists, blockers, Jira ticket statuses, and documentation links.
+                            </p>
+                        </div>
+                    `;
+                    document.getElementById('node-modal').classList.add('active');
+                }
+            });
+        }
+
+        function initPerformanceChart() {
+            const chart = echarts.init(document.getElementById('chart-performance'));
+            const option = {
+                backgroundColor: 'transparent',
+                tooltip: { trigger: 'axis', axisPointer: { type: 'cross', label: { backgroundColor: '#3b82f6' } }, backgroundColor: getTooltipBg(), textStyle: { color: getTooltipText() }, borderRadius: 8 },
+                legend: { data: ['Accuracy (%)', 'Latency (ms)', 'User Adoption'], top: 0, left: 'center', textStyle: { color: getTextColor() } },
+                grid: { top: 60, right: 60, bottom: 40, left: 50, containLabel: true },
+                xAxis: { type: 'category', data: performanceData.map(d => d.version), axisLine: { lineStyle: { color: getAxisLineColor() } }, axisLabel: { color: getTextColor() } },
+                yAxis: [
+                    { type: 'value', name: 'Accuracy / Latency', nameTextStyle: { color: getTextColor(), padding: [0, 0, 0, 40] }, splitLine: { lineStyle: { color: getSplitLineColor(), type: 'dashed' } }, axisLabel: { color: getTextColor() } },
+                    { type: 'value', name: 'Users', position: 'right', nameTextStyle: { color: getTextColor() }, splitLine: { show: false }, axisLabel: { color: getTextColor() } }
+                ],
+                series: [
+                    { name: 'Accuracy (%)', type: 'line', smooth: true, symbolSize: 8, data: performanceData.map(d => d.accuracy), itemStyle: { color: '#10b981' }, lineStyle: { width: 3, shadowColor: 'rgba(16,185,129,0.5)', shadowBlur: 10 }, areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{offset: 0, color: 'rgba(16,185,129,0.3)'}, {offset: 1, color: 'rgba(16,185,129,0)'}]) } },
+                    { name: 'Latency (ms)', type: 'line', smooth: true, symbolSize: 8, data: performanceData.map(d => d.latencyMs), itemStyle: { color: '#ef4444' }, lineStyle: { width: 3, shadowColor: 'rgba(239,68,68,0.5)', shadowBlur: 10 } },
+                    { name: 'User Adoption', type: 'bar', yAxisIndex: 1, barWidth: '30%', data: performanceData.map(d => d.userAdoption), itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{offset: 0, color: '#3b82f6'}, {offset: 1, color: '#1d4ed8'}]), borderRadius: [4, 4, 0, 0] } }
+                ]
+            };
+            chart.setOption(option); bindModalClick(chart);
+            return chart;
+        }
+
+        function initTimelineChart() {
+            const chart = echarts.init(document.getElementById('chart-timeline'));
+            const categories = timelineData.map(d => d.phase).reverse();
+            const option = {
+                backgroundColor: 'transparent',
+                tooltip: { backgroundColor: getTooltipBg(), textStyle: { color: getTooltipText() }, borderRadius: 8, formatter: function (params) { const data = timelineData.find(d => d.phase === params.name); return `<div style="padding:4px"><strong style="color:#8b5cf6">${data.phase}</strong><br/>Start: ${data.start}<br/>End: ${data.end}<br/>Duration: ${data.durationDays} days<br/><small><i>Click node for deep dive</i></small></div>`; } },
+                grid: { top: 20, right: 30, bottom: 40, left: 100 },
+                xAxis: { type: 'time', splitLine: { lineStyle: { color: getSplitLineColor(), type: 'dashed' } }, axisLabel: { color: getTextColor(), formatter: '{yyyy}-{MM}' } },
+                yAxis: { type: 'category', data: categories, axisLine: { lineStyle: { color: getAxisLineColor() } }, axisLabel: { color: getTextColor(), fontWeight: 500 } },
+                series: [{
+                    type: 'custom', encode: { x: [1, 2], y: 0 },
+                    renderItem: function (params, api) {
+                        const categoryIndex = api.value(0);
+                        const start = api.coord([api.value(1), categoryIndex]);
+                        const end = api.coord([api.value(2), categoryIndex]);
+                        const height = api.size([0, 1])[1] * 0.5;
+                        const rectShape = echarts.graphic.clipRectByRect({ x: start[0], y: start[1] - height / 2, width: end[0] - start[0], height: height }, { x: params.coordSys.x, y: params.coordSys.y, width: params.coordSys.width, height: params.coordSys.height });
+                        return rectShape && { type: 'rect', shape: { x: rectShape.x, y: rectShape.y, width: rectShape.width, height: rectShape.height, r: 4 }, style: api.style() };
+                    },
+                    itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [{offset: 0, color: '#8b5cf6'}, {offset: 1, color: '#d946ef'}]), shadowBlur: 8, shadowColor: 'rgba(139,92,246,0.4)' },
+                    data: timelineData.map(d => ({ name: d.phase, value: [ categories.indexOf(d.phase), new Date(d.start).getTime(), new Date(d.end).getTime() ] }))
+                }]
+            };
+            chart.setOption(option); bindModalClick(chart);
+            return chart;
+        }
+
+        function initHierarchyChart(type = 'tree') {
+            const dom = document.getElementById('chart-hierarchy');
+            let chart = echarts.getInstanceByDom(dom);
+            if (!chart) { chart = echarts.init(dom); bindModalClick(chart); }
+            
+            const txtCol = getTextColor();
+            let option;
+            if (type === 'tree') {
+                option = {
+                    backgroundColor: 'transparent',
+                    tooltip: { trigger: 'item', triggerOn: 'mousemove', backgroundColor: getTooltipBg(), textStyle: { color: getTooltipText() } },
+                    series: [{
+                        type: 'tree', data: [hierarchyData], top: '5%', left: '10%', bottom: '5%', right: '20%', symbolSize: 12,
+                        itemStyle: { color: isLightMode ? '#fff' : '#0b0f19', borderColor: '#3b82f6', borderWidth: 2 },
+                        label: { position: 'left', verticalAlign: 'middle', align: 'right', fontSize: 13, color: txtCol, backgroundColor: isLightMode ? 'rgba(255,255,255,0.8)' : 'rgba(15,23,42,0.6)', padding: [4, 8], borderRadius: 4 },
+                        leaves: { label: { position: 'right', verticalAlign: 'middle', align: 'left' }, itemStyle: { borderColor: '#10b981' } },
+                        expandAndCollapse: true, animationDuration: 550, animationDurationUpdate: 750,
+                        lineStyle: { color: getAxisLineColor(), curveness: 0.6, width: 1.5 }
+                    }]
+                };
+            } else {
+                option = {
+                    backgroundColor: 'transparent',
+                    tooltip: { trigger: 'item', backgroundColor: getTooltipBg(), textStyle: { color: getTooltipText() } },
+                    series: {
+                        type: 'sunburst', data: hierarchyData.children, radius: [0, '95%'], sort: null,
+                        itemStyle: { borderRadius: 4, borderWidth: 2, borderColor: isLightMode ? '#fff' : '#0b0f19' },
+                        label: { show: true, color: isLightMode ? '#000' : '#fff', fontSize: 11, fontWeight: 500 },
+                        levels: [ {}, { r0: '10%', r: '35%', itemStyle: { color: '#3b82f6' } }, { r0: '35%', r: '70%', itemStyle: { color: '#8b5cf6' } }, { r0: '70%', r: '95%', itemStyle: { color: '#ec4899' }, label: { position: 'outside', textBorderColor: isLightMode ? '#fff' : '#0b0f19', textBorderWidth: 2 } } ]
+                    }
+                };
+            }
+            chart.clear(); chart.setOption(option);
+            return chart;
+        }
+
+        function initHeatmapChart() {
+            const chart = echarts.init(document.getElementById('chart-heatmap'));
+            const option = {
+                backgroundColor: 'transparent',
+                tooltip: { position: 'top', backgroundColor: getTooltipBg(), textStyle: { color: getTooltipText() } },
+                grid: { top: 20, right: 30, bottom: 65, left: 70, containLabel: false },
+                xAxis: { type: 'category', data: heatmapHours, splitArea: { show: true }, axisLabel: { color: getTextColor() }, axisLine: { show: false } },
+                yAxis: { type: 'category', data: heatmapDays, splitArea: { show: true }, axisLabel: { color: getTextColor() }, axisLine: { show: false } },
+                visualMap: { min: 0, max: 100, calculable: true, orient: 'horizontal', left: 'center', bottom: 0, inRange: { color: isLightMode ? ['#f8fafc', '#93c5fd', '#1d4ed8'] : ['#0b0f19', '#3b82f6', '#ec4899'] }, textStyle: { color: getTextColor() } },
+                series: [{ type: 'heatmap', data: heatmapData, label: { show: false }, emphasis: { itemStyle: { shadowBlur: 10, shadowColor: 'rgba(0, 0, 0, 0.5)' } } }]
+            };
+            chart.setOption(option);
+            return chart;
+        }
+
+        function initRadarChart() {
+            const chart = echarts.init(document.getElementById('chart-radar'));
+            const option = {
+                backgroundColor: 'transparent',
+                tooltip: { trigger: 'item', backgroundColor: getTooltipBg(), textStyle: { color: getTooltipText() } },
+                legend: { data: ['v1.0', 'v2.0', 'v3.0'], bottom: 0, textStyle: { color: getTextColor() } },
+                radar: { radius: '65%', center: ['50%', '45%'], indicator: radarIndicators, shape: 'polygon', splitNumber: 4, axisName: { color: getTextColor() }, splitLine: { lineStyle: { color: getSplitLineColor() } }, splitArea: { show: false }, axisLine: { lineStyle: { color: getAxisLineColor() } } },
+                series: [{ type: 'radar', data: radarData.map(d => { let col = d.name === 'v3.0' ? '#10b981' : (d.name === 'v2.0' ? '#3b82f6' : '#94a3b8'); return { value: d.value, name: d.name, itemStyle: { color: col }, areaStyle: { color: col, opacity: 0.2 }, lineStyle: { width: 2 } } }) }]
+            };
+            chart.setOption(option); bindModalClick(chart);
+            return chart;
+        }
+
+        function initGaugeChart() {
+            const chart = echarts.init(document.getElementById('chart-gauge'));
+            const option = {
+                backgroundColor: 'transparent',
+                series: [{
+                    type: 'gauge', startAngle: 180, endAngle: 0, min: 0, max: 100, radius: '95%', center: ['50%', '75%'],
+                    axisLine: { lineStyle: { width: 20, color: [[1, isLightMode ? '#e2e8f0' : '#1e293b']] } },
+                    progress: { show: true, width: 20, itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [{offset: 0, color: '#3b82f6'}, {offset: 1, color: '#10b981'}]) } },
+                    pointer: { itemStyle: { color: isLightMode ? '#0f172a' : '#f8fafc' } },
+                    axisTick: { show: false }, splitLine: { show: false }, axisLabel: { show: false },
+                    title: { show: true, offsetCenter: [0, '20%'], textStyle: { color: getTextColor(), fontSize: 14 } },
+                    detail: { show: true, offsetCenter: [0, '-15%'], color: isLightMode ? '#0f172a' : '#f8fafc', fontSize: 48, fontWeight: 700, formatter: '{value}%' },
+                    data: [{ value: gaugeScore, name: 'Readiness' }]
+                }]
+            };
+            chart.setOption(option);
+            return chart;
+        }
+
+
+        function initDependencyChart() {
+            const chart = echarts.init(document.getElementById('chart-dependency'));
+            const option = {
+                backgroundColor: 'transparent',
+                tooltip: { formatter: '{b}', backgroundColor: getTooltipBg(), textStyle: { color: getTooltipText() } },
+                series: [{
+                    type: 'graph', layout: 'circular', circular: { rotateLabel: true }, symbolSize: 45, roam: true,
+                    label: { show: true, color: isLightMode ? '#0f172a' : '#f8fafc', fontSize: 12, fontWeight: 500 },
+                    edgeSymbol: ['none', 'arrow'], edgeSymbolSize: [4, 10],
+                    data: dependencyData.nodes.map(n => ({ name: n.id, itemStyle: { color: new echarts.graphic.RadialGradient(0.5, 0.5, 1, [{offset: 0, color: '#f59e0b'}, {offset: 1, color: '#b45309'}]), shadowBlur: 10, shadowColor: 'rgba(245,158,11,0.3)' } })),
+                    links: dependencyData.links.map(l => ({ source: l.source, target: l.target })),
+                    lineStyle: { opacity: 0.6, width: 2, curveness: 0.2, color: 'source' }
+                }]
+            };
+            chart.setOption(option); bindModalClick(chart);
+            return chart;
+        }
+
+        function initSankeyChart() {
+            const chart = echarts.init(document.getElementById('chart-sankey'));
+            const nodesSet = new Set();
+            sankeyData.forEach(l => { nodesSet.add(l.source); nodesSet.add(l.target); });
+            const nodes = Array.from(nodesSet).map(n => ({ name: n }));
+            const option = {
+                backgroundColor: 'transparent',
+                tooltip: { trigger: 'item', triggerOn: 'mousemove', backgroundColor: getTooltipBg(), textStyle: { color: getTooltipText() } },
+                series: [{
+                    type: 'sankey', layout: 'none', nodeAlign: 'left', data: nodes, links: sankeyData, emphasis: { focus: 'adjacency' },
+                    lineStyle: { color: 'gradient', curveness: 0.5, opacity: 0.5 },
+                    itemStyle: { borderWidth: 1, borderColor: getAxisLineColor(), color: '#3b82f6' },
+                    label: { color: getTextColor(), fontSize: 12, fontWeight: 500 }
+                }]
+            };
+            chart.setOption(option); bindModalClick(chart);
+            return chart;
+        }
+
+        function initBudgetChart() {
+            const chart = echarts.init(document.getElementById('chart-budget'));
+            const option = {
+                backgroundColor: 'transparent',
+                tooltip: { backgroundColor: getTooltipBg(), textStyle: { color: getTooltipText() }, formatter: function(params) { const d = budgetData[params.dataIndex]; return `<div style="padding:4px"><strong style="color:#ec4899">${d.category}</strong><br/>Budget: $${d.budget.toLocaleString()}<br/>Team Size: ${d.teamSize}<br/>Impact Score: ${d.impactScore}</div>`; } },
+                grid: { top: 40, right: 40, bottom: 40, left: 50, containLabel: true },
+                xAxis: { type: 'value', name: 'Team Size', nameLocation: 'middle', nameGap: 30, splitLine: { lineStyle: { color: getSplitLineColor(), type: 'dashed' } }, axisLabel: { color: getTextColor() } },
+                yAxis: { type: 'value', name: 'Budget ($)', nameLocation: 'middle', nameGap: 50, splitLine: { lineStyle: { color: getSplitLineColor(), type: 'dashed' } }, axisLabel: { color: getTextColor() } },
+                series: [{
+                    type: 'scatter', symbolSize: function(data) { return data[2] * 0.7; },
+                    data: budgetData.map(d => [d.teamSize, d.budget, d.impactScore, d.category]),
+                    itemStyle: { color: new echarts.graphic.RadialGradient(0.4, 0.3, 1, [{offset: 0, color: 'rgba(236, 72, 153, 0.9)'}, {offset: 1, color: 'rgba(190, 24, 93, 1)'}]), shadowBlur: 15, shadowColor: 'rgba(236,72,153,0.4)' },
+                    label: { show: true, formatter: function(params) { return budgetData[params.dataIndex].category; }, position: 'top', color: getTextColor(), fontWeight: 500, distance: 10 }
+                }]
+            };
+            chart.setOption(option); bindModalClick(chart);
+            return chart;
+        }
+
+        function initTeamChart() {
+            const chart = echarts.init(document.getElementById('chart-team'));
+            const colorMap = { 'Business': '#3b82f6', 'Engineering': '#10b981', 'Design': '#ec4899', 'Testing': '#f59e0b', 'Operations': '#8b5cf6' };
+            const categories = Object.keys(colorMap).map(k => ({ name: k, itemStyle: { color: colorMap[k] } }));
+            
+            const option = {
+                backgroundColor: 'transparent',
+                tooltip: { formatter: '{b} ({c})', backgroundColor: getTooltipBg(), textStyle: { color: getTooltipText() } },
+                legend: [{ data: categories.map(a => a.name), textStyle: { color: getTextColor() }, bottom: 0 }],
+                series: [{
+                    type: 'graph', layout: 'force', top: '5%', bottom: '15%', force: { repulsion: 400, edgeLength: 120, gravity: 0.1 }, roam: true,
+                    label: { show: true, position: 'right', color: isLightMode ? '#0f172a' : '#f8fafc', fontSize: 11 },
+                    categories: categories,
+                    data: teamData.nodes.map(n => ({ name: n.id, category: Object.keys(colorMap).indexOf(n.group), value: n.group, symbolSize: 30 })),
+                    links: teamData.links.map(l => ({ source: l.source, target: l.target })),
+                    lineStyle: { opacity: 0.5, width: 2, color: 'source', curveness: 0.2 }
+                }]
+            };
+            chart.setOption(option); bindModalClick(chart);
+            return chart;
+        }
+
+        // --- VIEW MANAGER ---
+        function loadView(viewId) {
+            document.querySelectorAll('.dashboard-view').forEach(view => {
+                view.classList.remove('active');
+            });
+            
+            const targetView = document.getElementById(viewId);
+            // Trigger reflow to restart CSS animations without destroying DOM nodes
+            void targetView.offsetWidth; 
+            targetView.classList.add('active');
+
+            if (!initializedCharts[viewId]) {
+                if (viewId === 'view-overview') {
+                    chartInstances.performance = initPerformanceChart();
+                    chartInstances.timeline = initTimelineChart();
+                } else if (viewId === 'view-architecture') {
+                    chartInstances.hierarchy = initHierarchyChart(document.getElementById('btn-tree') && document.getElementById('btn-tree').classList.contains('active') ? 'tree' : 'sunburst');
+                } else if (viewId === 'view-capabilities') {
+                    chartInstances.heatmap = initHeatmapChart();
+                    chartInstances.radar = initRadarChart();
+                    chartInstances.gauge = initGaugeChart();
+                } else if (viewId === 'view-flow') {
+                    chartInstances.dependency = initDependencyChart();
+                    chartInstances.sankey = initSankeyChart();
+                } else if (viewId === 'view-team') {
+                    chartInstances.budget = initBudgetChart();
+                    chartInstances.team = initTeamChart();
+                }
+                initializedCharts[viewId] = true;
+            }
+
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    if (viewId === 'view-overview') { chartInstances.performance.resize(); chartInstances.timeline.resize(); }
+                    else if (viewId === 'view-architecture') { chartInstances.hierarchy.resize(); }
+                    else if (viewId === 'view-capabilities') { chartInstances.heatmap.resize(); chartInstances.radar.resize(); chartInstances.gauge.resize(); }
+                    else if (viewId === 'view-flow') { chartInstances.dependency.resize(); chartInstances.sankey.resize(); }
+                    else if (viewId === 'view-team') { chartInstances.budget.resize(); chartInstances.team.resize(); }
+                }, 50);
+            });
+        }
+
+        // --- EVENT LISTENERS ---
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                const target = e.currentTarget;
+                target.classList.add('active');
+                document.getElementById('current-view-title').innerText = target.innerText;
+                loadView(target.getAttribute('data-target'));
+            });
+        });
+
+        // Event delegation for dynamically cloned nodes (tree/sunburst toggles, flip buttons)
+        document.body.addEventListener('click', (e) => {
+            if (e.target.id === 'btn-tree') {
+                e.target.classList.add('active'); document.getElementById('btn-sunburst').classList.remove('active'); initHierarchyChart('tree');
+            }
+            if (e.target.id === 'btn-sunburst') {
+                e.target.classList.add('active'); document.getElementById('btn-tree').classList.remove('active'); initHierarchyChart('sunburst');
+            }
+            if (e.target.classList.contains('btn-flip')) {
+                const card = e.target.closest('.card');
+                if (card) {
+                    card.classList.toggle('flipped');
+                    if (card.classList.contains('flipped')) {
+                        const chartId = e.target.getAttribute('data-chart');
+                        populateDataTable(chartId);
+                    }
+                }
+            }
+            if (e.target.id === 'btn-close-modal') {
+                document.getElementById('node-modal').classList.remove('active');
+            }
+        });
+
+        function populateDataTable(chartId) {
+            const container = document.getElementById(`data-${chartId}`);
+            if (!container) return;
+            let html = '<table class="data-table"><thead><tr>';
+            
+            if (chartId === 'performance') {
+                html += '<th>Version</th><th>Accuracy</th><th>Latency (ms)</th><th>Adoption</th></tr></thead><tbody>';
+                performanceData.forEach(d => html += `<tr><td>${d.version}</td><td>${d.accuracy}%</td><td>${Math.round(d.latencyMs)}</td><td>${d.userAdoption.toLocaleString()}</td></tr>`);
+            } else if (chartId === 'timeline') {
+                html += '<th>Phase</th><th>Start</th><th>End</th><th>Duration (days)</th></tr></thead><tbody>';
+                timelineData.forEach(d => html += `<tr><td>${d.phase}</td><td>${d.start}</td><td>${d.end}</td><td>${d.durationDays}</td></tr>`);
+            } else if (chartId === 'budget') {
+                html += '<th>Category</th><th>Budget</th><th>Team Size</th><th>Impact Score</th></tr></thead><tbody>';
+                budgetData.forEach(d => html += `<tr><td>${d.category}</td><td>$${d.budget.toLocaleString()}</td><td>${d.teamSize}</td><td>${d.impactScore}</td></tr>`);
+            } else {
+                html += '<th>Property</th><th>Value</th></tr></thead><tbody>';
+                html += `<tr><td>Data Source</td><td>JSON Blob</td></tr>`;
+                html += `<tr><td>Data Format</td><td>Nested / Network</td></tr>`;
+                html += `<tr><td>Data Length</td><td>Dynamic Nodes</td></tr>`;
+            }
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        window.addEventListener('resize', () => {
+            Object.values(chartInstances).forEach(chart => { if (chart) chart.resize(); });
+        });
+
+        // Theme Toggle
+        document.getElementById('btn-theme-toggle').addEventListener('click', (e) => {
+            isLightMode = !isLightMode;
+            document.body.classList.toggle('light-theme', isLightMode);
+            e.target.innerHTML = isLightMode ? '🌙 Dark Mode' : '☀️ Light Mode';
+            
+            Object.keys(initializedCharts).forEach(viewId => {
+                if (viewId === 'view-overview') { initPerformanceChart(); initTimelineChart(); }
+                else if (viewId === 'view-architecture') { initHierarchyChart(document.getElementById('btn-tree') && document.getElementById('btn-tree').classList.contains('active') ? 'tree' : 'sunburst'); }
+                else if (viewId === 'view-capabilities') { initHeatmapChart(); initRadarChart(); initGaugeChart(); }
+                else if (viewId === 'view-flow') { initDependencyChart(); initSankeyChart(); }
+                else if (viewId === 'view-team') { initBudgetChart(); initTeamChart(); }
+            });
+        });
+
+        // Export PNG Logic via event delegation
+        document.body.addEventListener('click', (e) => {
+            if (e.target.classList.contains('btn-export')) {
+                const chartId = e.target.getAttribute('data-chart');
+                const chart = chartInstances[chartId];
+                if (chart) {
+                    const url = chart.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: isLightMode ? '#f8fafc' : '#0b0f19' });
+                    const link = document.createElement('a'); link.download = `IntelliAssist_${chartId}.png`; link.href = url; link.click();
+                }
+            }
+        });
+
+        // Live Data Simulation
+        let liveDataInterval = null;
+        document.getElementById('btn-live-data').addEventListener('click', (e) => {
+            if (liveDataInterval) {
+                clearInterval(liveDataInterval); liveDataInterval = null;
+                e.target.innerHTML = '▶️ Simulate Live';
+                e.target.style.color = '#10b981'; e.target.style.borderColor = 'rgba(16,185,129,0.3)';
+            } else {
+                e.target.innerHTML = '⏹️ Stop Live Data';
+                e.target.style.color = '#ef4444'; e.target.style.borderColor = 'rgba(239,68,68,0.3)';
+                
+                liveDataInterval = setInterval(() => {
+                    performanceData.forEach(d => { d.userAdoption += Math.floor(Math.random() * 500) - 100; if (d.userAdoption < 0) d.userAdoption = 100; d.latencyMs = d.latencyMs + (Math.random() * 10 - 5); });
+                    if (chartInstances.performance) chartInstances.performance.setOption({ series: [ { data: performanceData.map(d => d.accuracy) }, { data: performanceData.map(d => d.latencyMs) }, { data: performanceData.map(d => d.userAdoption) } ] });
+
+                    budgetData.forEach(d => { d.budget += Math.floor(Math.random() * 5000) - 2500; if (d.budget < 10000) d.budget = 10000; d.impactScore = Math.min(100, Math.max(0, d.impactScore + (Math.random() * 4 - 2))); });
+                    if (chartInstances.budget) chartInstances.budget.setOption({ series: [{ data: budgetData.map(d => [d.teamSize, d.budget, d.impactScore, d.category]) }] });
+                    
+                    if (chartInstances.heatmap) {
+                        const idx = Math.floor(Math.random() * heatmapData.length);
+                        heatmapData[idx][2] = Math.min(100, Math.max(0, heatmapData[idx][2] + Math.floor(Math.random() * 30 - 15)));
+                        chartInstances.heatmap.setOption({ series: [{ data: heatmapData }] });
+                    }
+                    if (chartInstances.gauge) {
+                        gaugeScore = Math.min(100, Math.max(85, gaugeScore + Math.floor(Math.random() * 5 - 2)));
+                        chartInstances.gauge.setOption({ series: [{ data: [{value: gaugeScore, name: 'Readiness'}] }] });
+                    }
+                    
+                    // Re-render open data tables if cards are flipped
+                    document.querySelectorAll('.card.flipped').forEach(card => {
+                        const btn = card.querySelector('.btn-flip[data-chart]');
+                        if (btn) populateDataTable(btn.getAttribute('data-chart'));
+                    });
+                }, 1500);
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadView('view-overview');
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+{
+  "name": "IntelliAssist AI",
+  "children": [
+    {
+      "name": "Idea & Strategy",
+      "children": [
+        {"name": "Problem Identification"},
+        {"name": "Market Research"},
+        {"name": "Competitor Analysis"},
+        {"name": "Business Goals"},
+        {"name": "Success Metrics"}
+      ]
+    },
+    {
+      "name": "Research & Planning",
+      "children": [
+        {"name": "AI Feasibility Study"},
+        {"name": "Data Availability Assessment"},
+        {"name": "Architecture Design"},
+        {"name": "Risk Assessment"},
+        {"name": "Budget Planning"}
+      ]
+    },
+    {
+      "name": "Data Engineering",
+      "children": [
+        {
+          "name": "Data Collection",
+          "children": [
+            {"name": "Customer Support Logs"},
+            {"name": "Knowledge Base"},
+            {"name": "CRM Records"},
+            {"name": "Product Documentation"}
+          ]
+        },
+        {
+          "name": "Data Processing",
+          "children": [
+            {"name": "Data Cleaning"},
+            {"name": "Normalization"},
+            {"name": "Deduplication"},
+            {"name": "Data Labeling"}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Model Development",
+      "children": [
+        {
+          "name": "Feature Engineering",
+          "children": [
+            {"name": "Text Embeddings"},
+            {"name": "Entity Extraction"},
+            {"name": "Intent Detection"}
+          ]
+        },
+        {
+          "name": "Model Training",
+          "children": [
+            {"name": "LLM Fine Tuning"},
+            {"name": "RAG Pipeline"},
+            {"name": "Prompt Engineering"},
+            {"name": "Evaluation Framework"}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Testing & Evaluation",
+      "children": [
+        {"name": "Accuracy Testing"},
+        {"name": "Bias Detection"},
+        {"name": "Security Validation"},
+        {"name": "Performance Benchmarking"},
+        {"name": "User Acceptance Testing"}
+      ]
+    },
+    {
+      "name": "Deployment",
+      "children": [
+        {"name": "Cloud Infrastructure"},
+        {"name": "API Gateway"},
+        {"name": "CI/CD Pipeline"},
+        {"name": "Monitoring Setup"}
+      ]
+    },
+    {
+      "name": "Operations",
+      "children": [
+        {"name": "Model Monitoring"},
+        {"name": "Drift Detection"},
+        {"name": "Cost Optimization"},
+        {"name": "Feedback Collection"},
+        {"name": "Continuous Learning"}
+      ]
+    }
+  ]
+}

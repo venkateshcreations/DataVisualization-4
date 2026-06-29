@@ -1,0 +1,38 @@
+[
+  {
+    "category":"Data Collection",
+    "budget":85000,
+    "teamSize":8,
+    "impactScore":78
+  },
+  {
+    "category":"Data Engineering",
+    "budget":120000,
+    "teamSize":12,
+    "impactScore":84
+  },
+  {
+    "category":"Model Training",
+    "budget":220000,
+    "teamSize":15,
+    "impactScore":95
+  },
+  {
+    "category":"Evaluation",
+    "budget":45000,
+    "teamSize":5,
+    "impactScore":70
+  },
+  {
+    "category":"Deployment",
+    "budget":65000,
+    "teamSize":6,
+    "impactScore":88
+  },
+  {
+    "category":"Monitoring",
+    "budget":50000,
+    "teamSize":4,
+    "impactScore":82
+  }
+]

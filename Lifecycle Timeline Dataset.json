@@ -1,0 +1,50 @@
+[
+  {
+    "phase": "Idea",
+    "start": "2026-01-01",
+    "end": "2026-01-15",
+    "durationDays": 15
+  },
+  {
+    "phase": "Research",
+    "start": "2026-01-16",
+    "end": "2026-02-10",
+    "durationDays": 25
+  },
+  {
+    "phase": "Data Collection",
+    "start": "2026-02-11",
+    "end": "2026-03-15",
+    "durationDays": 33
+  },
+  {
+    "phase": "Data Preparation",
+    "start": "2026-03-16",
+    "end": "2026-04-05",
+    "durationDays": 20
+  },
+  {
+    "phase": "Model Training",
+    "start": "2026-04-06",
+    "end": "2026-05-10",
+    "durationDays": 34
+  },
+  {
+    "phase": "Evaluation",
+    "start": "2026-05-11",
+    "end": "2026-05-31",
+    "durationDays": 20
+  },
+  {
+    "phase": "Deployment",
+    "start": "2026-06-01",
+    "end": "2026-06-15",
+    "durationDays": 15
+  },
+  {
+    "phase": "Monitoring",
+    "start": "2026-06-16",
+    "end": "2026-12-31",
+    "durationDays": 198
+  }
+]
