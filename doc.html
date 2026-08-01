@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IntelliAssist AI Product Lifecycle Dashboard — interactive data visualization documentation and showcase." />
+    <meta name="author" content="Venkatesh Ammireddy" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <title>IntelliAssist AI — Product Lifecycle Dashboard · Documentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Dark Theme Variables (Default) */
+            --bg-color: #0b0f19;
+            --sidebar-bg: rgba(15, 23, 42, 0.85);
+            --card-bg: rgba(30, 41, 59, 0.65);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-primary: #3b82f6;
+            --accent-secondary: #8b5cf6;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --neon-blue: rgba(59, 130, 246, 0.5);
+            --green: #10b981;
+            --red: #ef4444;
+            --pink: #ec4899;
+            --orange: #f59e0b;
+            --grad-text: linear-gradient(135deg, #60a5fa, #c084fc);
+            --glow-blue: rgba(59, 130, 246, 0.4);
+        }
+
+        body.light-theme {
+            /* Light Theme Variables */
+            --bg-color: #f8fafc;
+            --sidebar-bg: rgba(255, 255, 255, 0.85);
+            --card-bg: rgba(255, 255, 255, 0.75);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --glow-blue: rgba(59, 130, 246, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.12), transparent 30%),
+                radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.12), transparent 30%),
+                radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.06), transparent 40%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        body.light-theme {
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.06), transparent 30%),
+                radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.06), transparent 30%),
+                radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.04), transparent 40%);
+        }
+
+        ::selection { background: rgba(59, 130, 246, 0.35); color: inherit; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); }
+        ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.3); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(100,116,139,0.5); }
+
+        /* Scroll progress */
+        #scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+            background: var(--grad-text);
+            z-index: 1000; border-radius: 0 4px 4px 0;
+            box-shadow: 0 0 12px var(--glow-blue);
+        }
+
+        /* Topbar */
+        .topbar {
+            position: sticky; top: 0; width: 100%;
+            background: var(--sidebar-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 32px; height: 72px; z-index: 100;
+        }
+
+        .topbar-brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
+        .topbar-brand img { width: 34px; height: 34px; filter: drop-shadow(0 0 10px var(--glow-blue)); }
+        .topbar h1 {
+            font-size: 1.3rem; font-weight: 700; margin: 0; white-space: nowrap;
+            background: var(--grad-text);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .topbar p {
+            font-size: 0.72rem; color: var(--text-secondary); margin: 0;
+            font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px;
+            border-left: 1px solid var(--border-color); padding-left: 16px;
+        }
+
+        .nav-items { display: flex; flex-direction: row; gap: 4px; flex-wrap: wrap; }
+        .nav-item {
+            padding: 9px 14px; border-radius: 20px; cursor: pointer;
+            color: var(--text-secondary); transition: all 0.3s ease;
+            font-weight: 500; font-size: 0.85rem; text-decoration: none;
+            border: 1px solid transparent;
+        }
+        .nav-item:hover { background: rgba(100, 116, 139, 0.12); color: var(--text-primary); }
+        .nav-item.active { background: rgba(59, 130, 246, 0.12); color: var(--accent-primary); border-color: rgba(59, 130, 246, 0.25); }
+
+        .topbar-tools { display: flex; gap: 12px; }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color);
+            color: var(--text-secondary); padding: 8px 16px; border-radius: 20px; cursor: pointer;
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(4px); display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-primary); border-color: rgba(255, 255, 255, 0.2); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .btn.active { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); }
+        body.light-theme .btn { background: rgba(0, 0, 0, 0.03); color: var(--text-secondary); }
+        body.light-theme .btn:hover { background: rgba(0, 0, 0, 0.08); color: var(--text-primary); border-color: rgba(0, 0, 0, 0.15); }
+
+        /* Layout */
+        .main { max-width: 1080px; margin: 0 auto; padding: 48px 32px 80px; }
+
+        /* Hero */
+        .hero { text-align: center; padding: 40px 0 24px; position: relative; }
+        .hero .badge-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+
+        .badge {
+            display: inline-flex; align-items: center; gap: 7px;
+            font-size: 0.72rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+            padding: 7px 14px; border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg); backdrop-filter: blur(8px);
+            color: var(--text-secondary);
+        }
+        .badge .dot { width: 7px; height: 7px; border-radius: 50%; }
+        .badge.blue .dot { background: #3b82f6; box-shadow: 0 0 8px #3b82f6; }
+        .badge.purple .dot { background: #8b5cf6; box-shadow: 0 0 8px #8b5cf6; }
+        .badge.green .dot { background: #10b981; box-shadow: 0 0 8px #10b981; }
+        .badge.pink .dot { background: #ec4899; box-shadow: 0 0 8px #ec4899; }
+        .badge.orange .dot { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+
+        .hero h2 {
+            font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; letter-spacing: -1.5px; line-height: 1.08;
+            background: var(--grad-text);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        .hero .sub {
+            font-size: 1.15rem; color: var(--text-secondary); max-width: 720px; margin: 0 auto;
+            font-weight: 300; line-height: 1.7;
+        }
+        .hero .sub strong { color: var(--text-primary); font-weight: 600; }
+
+        .hero-cta { display: flex; justify-content: center; gap: 14px; margin-top: 36px; flex-wrap: wrap; }
+        .btn-cta {
+            padding: 12px 26px; border-radius: 24px; font-size: 0.85rem; font-weight: 600;
+            text-decoration: none; letter-spacing: 0.3px; display: inline-flex; align-items: center; gap: 9px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-cta.primary {
+            background: var(--grad-text); color: #fff;
+            box-shadow: 0 8px 25px var(--glow-blue);
+        }
+        .btn-cta.primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px var(--glow-blue); }
+        .btn-cta.ghost {
+            border: 1px solid var(--border-color); color: var(--text-primary);
+            background: var(--card-bg); backdrop-filter: blur(8px);
+        }
+        .btn-cta.ghost:hover { border-color: var(--accent-primary); transform: translateY(-2px); }
+
+        /* Section */
+        .section { margin-top: 72px; scroll-margin-top: 96px; }
+
+        .section-head { margin-bottom: 28px; }
+        .section-kicker {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+            color: var(--accent-primary); margin-bottom: 10px;
+        }
+        .section-kicker::before { content: ''; width: 22px; height: 2px; background: var(--grad-text); border-radius: 2px; }
+        .section-head h3 { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.5px; }
+        .section-head p { color: var(--text-secondary); margin-top: 8px; font-size: 1rem; font-weight: 300; max-width: 640px; }
+
+        /* Feature grid */
+        .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+        .feature {
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 26px 22px;
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden;
+        }
+        .feature::after {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 85% 10%, rgba(59, 130, 246, 0.12), transparent 50%);
+            opacity: 0; transition: opacity 0.35s ease; pointer-events: none;
+        }
+        .feature:hover { transform: translateY(-5px); border-color: rgba(59, 130, 246, 0.35); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18); }
+        .feature:hover::after { opacity: 1; }
+
+        .feature .icon {
+            width: 46px; height: 46px; border-radius: 12px; margin-bottom: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem;
+            border: 1px solid var(--border-color);
+        }
+        .feature .icon.c-blue { background: rgba(59, 130, 246, 0.12); color: #3b82f6; }
+        .feature .icon.c-purple { background: rgba(139, 92, 246, 0.12); color: #8b5cf6; }
+        .feature .icon.c-green { background: rgba(16, 185, 129, 0.12); color: #10b981; }
+        .feature .icon.c-pink { background: rgba(236, 72, 153, 0.12); color: #ec4899; }
+        .feature .icon.c-orange { background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
+        .feature .icon.c-red { background: rgba(239, 68, 68, 0.12); color: #ef4444; }
+
+        .feature h4 { font-size: 1.02rem; font-weight: 600; margin-bottom: 8px; }
+        .feature p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55; font-weight: 300; }
+
+        /* Charts overview */
+        .chart-block {
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 18px; padding: 26px 28px; margin-bottom: 18px;
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            display: flex; align-items: center; gap: 24px;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .chart-block:hover { border-color: rgba(139, 92, 246, 0.35); transform: translateX(6px); box-shadow: 0 12px 36px rgba(0, 0, 0, 0.14); }
+
+        .chart-block .view-tag {
+            flex-shrink: 0; width: 118px; text-align: center;
+            font-size: 0.66rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+            padding: 10px 8px; border-radius: 12px; line-height: 1.5;
+        }
+        .view-tag.v-blue { background: rgba(59, 130, 246, 0.12); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.25); }
+        .view-tag.v-purple { background: rgba(139, 92, 246, 0.12); color: #8b5cf6; border: 1px solid rgba(139, 92, 246, 0.25); }
+        .view-tag.v-green { background: rgba(16, 185, 129, 0.12); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.25); }
+        .view-tag.v-orange { background: rgba(245, 158, 11, 0.12); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.25); }
+        .view-tag.v-pink { background: rgba(236, 72, 153, 0.12); color: #ec4899; border: 1px solid rgba(236, 72, 153, 0.25); }
+
+        .chart-block .content { flex: 1; min-width: 0; }
+        .chart-block h4 { font-size: 1.1rem; font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .chart-block p { font-size: 0.9rem; color: var(--text-secondary); font-weight: 300; line-height: 1.6; }
+
+        .chip {
+            display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.6px;
+            text-transform: uppercase; padding: 4px 10px; border-radius: 12px;
+            border: 1px solid var(--border-color); color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Tech stack */
+        .stack-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .stack-card {
+            background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px;
+            padding: 24px; text-align: center; backdrop-filter: blur(12px);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .stack-card:hover { transform: translateY(-5px); border-color: rgba(16, 185, 129, 0.35); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16); }
+        .stack-card .logo { font-size: 2rem; margin-bottom: 12px; }
+        .stack-card h4 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+        .stack-card .ver { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-secondary); }
+        .stack-card p { font-size: 0.8rem; color: var(--text-secondary); margin-top: 8px; font-weight: 300; line-height: 1.5; }
+
+        /* Usage */
+        .usage-steps { counter-reset: step; }
+        .step {
+            display: flex; gap: 22px; align-items: flex-start;
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 22px 26px; margin-bottom: 16px;
+            backdrop-filter: blur(12px);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .step:hover { border-color: rgba(59, 130, 246, 0.35); transform: translateX(6px); }
+        .step .num {
+            counter-increment: step; flex-shrink: 0;
+            width: 42px; height: 42px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1.05rem;
+            background: var(--grad-text); color: #fff;
+            box-shadow: 0 6px 18px var(--glow-blue);
+        }
+        .step .num::before { content: counter(step); }
+        .step .body h4 { font-size: 1.02rem; font-weight: 600; margin-bottom: 5px; }
+        .step .body p { font-size: 0.9rem; color: var(--text-secondary); font-weight: 300; line-height: 1.6; }
+
+        .code-block {
+            margin-top: 10px; background: rgba(11, 15, 25, 0.9);
+            border: 1px solid var(--border-color); border-radius: 10px;
+            padding: 12px 16px; display: inline-flex; align-items: center; gap: 10px;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #60a5fa;
+        }
+        body.light-theme .code-block { background: rgba(15, 23, 42, 0.05); color: #1d4ed8; }
+
+        /* Footer */
+        footer {
+            margin-top: 96px; padding: 32px 0 8px; text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary); font-size: 0.82rem; font-weight: 300;
+        }
+        footer .foot-brand { font-weight: 700; color: var(--text-primary); }
+        footer .foot-brand span { background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* Reveal animations */
+        .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        .hero-stagger > * { animation: heroUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) backwards; }
+        .hero-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+        .hero-stagger > *:nth-child(2) { animation-delay: 0.15s; }
+        .hero-stagger > *:nth-child(3) { animation-delay: 0.25s; }
+        .hero-stagger > *:nth-child(4) { animation-delay: 0.35s; }
+        .hero-stagger > *:nth-child(5) { animation-delay: 0.45s; }
+
+        @keyframes heroUp {
+            from { opacity: 0; transform: translateY(30px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 980px) {
+            .feature-grid, .stack-grid { grid-template-columns: repeat(2, 1fr); }
+            .topbar { padding: 0 20px; flex-wrap: wrap; height: auto; padding: 14px 20px; gap: 12px; }
+            .nav-items { display: none; }
+        }
+        @media (max-width: 640px) {
+            .feature-grid, .stack-grid { grid-template-columns: 1fr; }
+            .main { padding: 32px 20px 60px; }
+            .chart-block { flex-direction: column; align-items: flex-start; gap: 14px; }
+            .chart-block .view-tag { width: auto; }
+            .topbar p { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="scroll-progress"></div>
+
+    <!-- Topbar -->
+    <div class="topbar">
+        <div class="topbar-brand">
+            <img src="favicon.svg" alt="IntelliAssist AI logo" width="34" height="34">
+            <h1>IntelliAssist AI</h1>
+            <p>Product Lifecycle Dashboard</p>
+        </div>
+
+        <nav class="nav-items">
+            <a class="nav-item active" href="#features">Features</a>
+            <a class="nav-item" href="#charts">Charts</a>
+            <a class="nav-item" href="#stack">Tech Stack</a>
+            <a class="nav-item" href="#usage">Usage</a>
+        </nav>
+
+        <div class="topbar-tools">
+            <button id="btn-theme-toggle" class="btn" style="padding:8px 16px">☀️ Light Mode</button>
+            <a href="index.html" class="btn" style="padding:8px 16px; text-decoration:none; color:var(--text-primary); border-color:rgba(59,130,246,0.3)">Open Dashboard →</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <!-- Hero -->
+        <header class="hero hero-stagger">
+            <div class="badge-row">
+                <span class="badge blue"><span class="dot"></span>Interactive Data Viz</span>
+                <span class="badge purple"><span class="dot"></span>ECharts 5.5.0</span>
+                <span class="badge green"><span class="dot"></span>12 Chart Types</span>
+                <span class="badge pink"><span class="dot"></span>5 Dashboard Views</span>
+                <span class="badge orange"><span class="dot"></span>Vanilla JS</span>
+            </div>
+            <h2>IntelliAssist AI<br>Product Lifecycle Dashboard</h2>
+            <p class="sub">
+                An interactive data visualization dashboard built with
+                <a href="https://echarts.apache.org/" target="_blank" rel="noopener" style="color:var(--accent-primary); text-decoration:none; font-weight:600;">ECharts</a>
+                that maps the full AI product development lifecycle for
+                <strong>IntelliAssist AI</strong>, an enterprise AI assistant platform.
+            </p>
+            <div class="hero-cta">
+                <a href="index.html" class="btn-cta primary">▶ Launch Dashboard</a>
+                <a href="#charts" class="btn-cta ghost">Explore Charts ↓</a>
+            </div>
+        </header>
+
+        <!-- Features -->
+        <section id="features" class="section reveal">
+            <div class="section-head">
+                <div class="section-kicker">01 — Capabilities</div>
+                <h3>Feature Highlights</h3>
+                <p>Eight capabilities engineered into a single, framework-free dashboard experience.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature">
+                    <div class="icon c-blue">◫</div>
+                    <h4>5 Dashboard Views</h4>
+                    <p>Performance, architecture, capabilities, flow, and team &amp; budget — organized into focused perspectives.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon c-purple">📊</div>
+                    <h4>10+ Chart Types</h4>
+                    <p>Line, Bar, Gantt, Tree, Sunburst, Heatmap, Radar, Gauge, Graph, Sankey, Bubble &amp; Force Network.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon c-green">🌓</div>
+                    <h4>Dark / Light Theme</h4>
+                    <p>One-click theme toggle with persistent color adaptation across every chart and panel.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon c-pink">⚡</div>
+                    <h4>Live Data Simulation</h4>
+                    <p>Real-time visual updates streaming simulated telemetry into the dashboard every 1.5 seconds.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon c-orange">↻</div>
+                    <h4>Card Flip Data Tables</h4>
+                    <p>Flip any chart card to inspect the raw JSON dataset behind each visualization.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon c-red">⬇</div>
+                    <h4>Export as PNG</h4>
+                    <p>One-click high-resolution PNG export of any chart for reports and presentations.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon c-blue">🔍</div>
+                    <h4>Node Deep-Dive</h4>
+                    <p>Click any chart node to open a modal with contextual status and value insights.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon c-purple">✦</div>
+                    <h4>Glassmorphism UI</h4>
+                    <p>Staggered card animations, blurred glass surfaces, and gradient accents throughout.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts -->
+        <section id="charts" class="section reveal">
+            <div class="section-head">
+                <div class="section-kicker">02 — Visualization Library</div>
+                <h3>Charts Overview</h3>
+                <p>Every view and the visualizations that bring the AI product lifecycle to life.</p>
+            </div>
+
+            <div class="chart-block">
+                <div class="view-tag v-blue">Overview &amp; Performance</div>
+                <div class="content">
+                    <h4>Model Performance Evolution <span class="chip">Line</span> <span class="chip">Bar</span></h4>
+                    <p>Accuracy, latency, and user adoption tracked across consecutive releases from v1.0 to v3.0.</p>
+                </div>
+            </div>
+            <div class="chart-block">
+                <div class="view-tag v-blue">Overview &amp; Performance</div>
+                <div class="content">
+                    <h4>Project Lifecycle Timeline <span class="chip">Gantt</span></h4>
+                    <p>Gantt-style visualization charting the full timeline of 8 development phases — from Idea to Continuous Learning.</p>
+                </div>
+            </div>
+            <div class="chart-block">
+                <div class="view-tag v-purple">Lifecycle Architecture</div>
+                <div class="content">
+                    <h4>AI Product Lifecycle Hierarchy <span class="chip">Tree</span> <span class="chip">Sunburst</span></h4>
+                    <p>Explore the deep architectural stages of IntelliAssist AI with a toggleable Tree or Sunburst rendering.</p>
+                </div>
+            </div>
+            <div class="chart-block">
+                <div class="view-tag v-green">Capabilities &amp; Usage</div>
+                <div class="content">
+                    <h4>Weekly Traffic Heatmap <span class="chip">Heatmap</span></h4>
+                    <p>Server load and API request intensity mapped by day and hour across the full week.</p>
+                </div>
+            </div>
+            <div class="chart-block">
+                <div class="view-tag v-green">Capabilities &amp; Usage</div>
+                <div class="content">
+                    <h4>AI Competency Radar <span class="chip">Radar</span></h4>
+                    <p>Evolution of reasoning, code generation, NLP, context, and multilingual scores across model versions.</p>
+                </div>
+            </div>
+            <div class="chart-block">
+                <div class="view-tag v-green">Capabilities &amp; Usage</div>
+                <div class="content">
+                    <h4>System Health &amp; Readiness <span class="chip">Gauge</span></h4>
+                    <p>Real-time overall deployment readiness score in a live, animated gauge.</p>
+                </div>
+            </div>
+            <div class="chart-block">
+                <div class="view-tag v-orange">Dependencies &amp; Flow</div>
+                <div class="content">
+                    <h4>Phase Dependency Graph <span class="chip">Circular Graph</span></h4>
+                    <p>Circular graph of sequential phase dependencies featuring the Continuous Learning feedback loop.</p>
+                </div>
+            </div>
+            <div class="chart-block">
+                <div class="view-tag v-orange">Dependencies &amp; Flow</div>
+                <div class="content">
+                    <h4>Process Value Flow <span class="chip">Sankey</span></h4>
+                    <p>Value throughput flowing across consecutive development stages, from Business Problem to Monitoring.</p>
+                </div>
+            </div>
+            <div class="chart-block">
+                <div class="view-tag v-pink">Team &amp; Budget</div>
+                <div class="content">
+                    <h4>Budget vs Impact Allocation <span class="chip">Scatter / Bubble</span></h4>
+                    <p>Bubble chart mapping team size, budget, and impact score for each investment category.</p>
+                </div>
+            </div>
+            <div class="chart-block">
+                <div class="view-tag v-pink">Team &amp; Budget</div>
+                <div class="content">
+                    <h4>Team Collaboration Network <span class="chip">Force Network</span></h4>
+                    <p>Force-directed graph of cross-functional roles and the interactions that connect them.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack -->
+        <section id="stack" class="section reveal">
+            <div class="section-head">
+                <div class="section-kicker">03 — Foundation</div>
+                <h3>Tech Stack</h3>
+                <p>Minimal, modern, and dependency-light. No build step required.</p>
+            </div>
+            <div class="stack-grid">
+                <div class="stack-card">
+                    <div class="logo">📈</div>
+                    <h4>ECharts 5.5.0</h4>
+                    <div class="ver">Apache 2.0</div>
+                    <p>Production-grade charting library powering all 12 visualization types.</p>
+                </div>
+                <div class="stack-card">
+                    <div class="logo">Aa</div>
+                    <h4>Outfit Font</h4>
+                    <div class="ver">Google Fonts</div>
+                    <p>Distinctive geometric sans-serif for typography with a modern feel.</p>
+                </div>
+                <div class="stack-card">
+                    <div class="logo">JS</div>
+                    <h4>Vanilla JS</h4>
+                    <div class="ver">ES6+</div>
+                    <p>Zero framework dependencies — plain, readable JavaScript throughout.</p>
+                </div>
+                <div class="stack-card">
+                    <div class="logo">🎨</div>
+                    <h4>CSS Custom Properties</h4>
+                    <div class="ver">Theming</div>
+                    <p>Design tokens driving theming, glassmorphism, and staggered animations.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Usage -->
+        <section id="usage" class="section reveal">
+            <div class="section-head">
+                <div class="section-kicker">04 — Getting Started</div>
+                <h3>Usage</h3>
+                <p>Run the dashboard in seconds — no build tooling, bundlers, or configuration.</p>
+            </div>
+            <div class="usage-steps">
+                <div class="step">
+                    <div class="num"></div>
+                    <div class="body">
+                        <h4>Open the Dashboard</h4>
+                        <p>Open <code style="font-family:'JetBrains Mono',monospace; color:var(--accent-primary);">index.html</code> in any modern browser.</p>
+                        <div class="code-block">▶ Double-click index.html</div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="num"></div>
+                    <div class="body">
+                        <h4>Navigate the Views</h4>
+                        <p>Switch between the 5 dashboard views using the top navigation bar to explore performance, architecture, capabilities, flow, and team metrics.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="num"></div>
+                    <div class="body">
+                        <h4>Interact &amp; Explore</h4>
+                        <p>Toggle themes, simulate live data, flip cards for raw datasets, click nodes for deep-dives, and export any chart as a PNG.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p><span class="foot-brand">IntelliAssist <span>AI</span></span> · Product Lifecycle Dashboard · Enterprise Pro Platform</p>
+            <p style="margin-top:6px; font-size:0.75rem;">Built with ECharts · Vanilla JS · CSS Custom Properties — no build step required.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeBtn = document.getElementById('btn-theme-toggle');
+        let isLight = false;
+        themeBtn.addEventListener('click', (e) => {
+            isLight = !isLight;
+            document.body.classList.toggle('light-theme', isLight);
+            e.target.innerHTML = isLight ? '🌙 Dark Mode' : '☀️ Light Mode';
+        });
+
+        // Scroll progress bar
+        const progress = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement;
+            const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+            progress.style.width = pct + '%';
+        }, { passive: true });
+
+        // Sticky nav active state + smooth scroll
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = ['features', 'charts', 'stack', 'usage'];
+        window.addEventListener('scroll', () => {
+            let current = 'features';
+            for (const id of sections) {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top <= 120) current = id;
+            }
+            navItems.forEach(n => n.classList.toggle('active', n.getAttribute('href') === '#' + current));
+        }, { passive: true });
+
+        // Scroll reveal
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); }
+            });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    </script>
+</body>
+</html>
